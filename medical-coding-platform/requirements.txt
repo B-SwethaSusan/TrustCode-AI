@@ -1,0 +1,8 @@
+# Root-level requirements for development and testing
+# Install with: pip install -r requirements.txt
+
+# Include backend dependencies
+-r backend/requirements.txt
+
+# Include frontend dependencies (optional, for full dev setup)
+# -r frontend/requirements.txt

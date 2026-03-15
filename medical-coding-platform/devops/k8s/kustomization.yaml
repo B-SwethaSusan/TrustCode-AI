@@ -1,0 +1,29 @@
+# Kubernetes Kustomization
+# Applies all resources in the correct order
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: medical-coding
+
+# Resource ordering
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - backend-deployment.yaml
+  - frontend-deployment.yaml
+  - hpa.yaml
+  - ingress.yaml
+
+# Common labels
+commonLabels:
+  app.kubernetes.io/managed-by: kustomize
+  app.kubernetes.io/part-of: medical-coding-platform
+
+# Image customization (override for different environments)
+images:
+  - name: medical-coding-backend
+    newTag: latest
+  - name: medical-coding-frontend
+    newTag: latest

@@ -1,0 +1,11 @@
+# Kubernetes Namespace
+# Creates isolated namespace for the medical coding platform
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: medical-coding
+  labels:
+    app.kubernetes.io/name: medical-coding-platform
+    app.kubernetes.io/component: namespace
+    environment: production

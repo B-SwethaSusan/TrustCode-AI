@@ -1,0 +1,18 @@
+# Kubernetes Persistent Volume Claim
+# Storage for ML models
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models-pvc
+  namespace: medical-coding
+  labels:
+    app.kubernetes.io/name: medical-coding-platform
+    app.kubernetes.io/component: storage
+spec:
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard  # Adjust based on your cluster
